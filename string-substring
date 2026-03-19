@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int check(char str1[], char str2[]);
+
+int main(){
+    char str1[51]; // 50 characters from user + '\0'
+    char str2[6];  // 5 characters from user + '\0'
+
+    printf("enter the first string (max 50): ");
+    fgets(str1, 51, stdin);
+    printf("enter the second string (max 5): ");
+    fgets(str2, 6, stdin);
+  
+    int i;
+    i=0;
+    while(str1[i] !='\0'){
+        if (str1[i] =='\n') str1[i] = '\0';
+        i++;
+    }
+    i = 0;
+    while(str2[i] !='\0'){
+        if (str2[i] =='\n') str2[i] = '\0';
+        i++;
+    }
+
+    int total;
+    total=check(str1, str2);
+    printf("%d\n", total);
+
+ return 0;
+}
+
+int check(char str1[], char str2[])
+{
+    int i=0, j=0;
+    int count=0;
+  while(str1[i] != '\0'){
+   while(str2[j] != '\0' && str1[i+j] != '\0' && str1[i+j] == str2[j]){
+        j++;
+     }
+        if(str2[j] == '\0'){
+            count++;
+ }
+   i++;
+}
+return count;
+}
